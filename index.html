@@ -491,9 +491,41 @@ input:focus,select:focus,textarea:focus,button:focus-visible{
   .sheet{box-shadow:none;border-radius:0;padding:0;max-width:none;animation:none}
   @page{margin:16mm}
 }
+
+/* ===== Modern animated background ===== */
+:root{--glass:rgba(255,255,255,0.72);--glass-2:rgba(248,250,252,0.6);--glass-line:rgba(15,23,42,0.07);--b1:#60a5fa;--b2:#a78bfa;--b3:#22d3ee;--bo:0.38}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(18,24,36,0.62);--glass-2:rgba(23,32,48,0.55);--glass-line:rgba(241,245,249,0.08);--bo:0.30}}
+:root[data-theme="dark"]{--glass:rgba(18,24,36,0.62);--glass-2:rgba(23,32,48,0.55);--glass-line:rgba(241,245,249,0.08);--bo:0.30}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--bo);will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:var(--b1);animation:fl1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:var(--b2);animation:fl2 32s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:36vmax;height:36vmax;left:22vmax;bottom:-18vmax;background:var(--b3);animation:fl3 38s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 72%);
+  animation:grid 40s linear infinite}
+@keyframes fl1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes fl2{to{transform:translate(-20vmax,16vmax) scale(.9)}}
+@keyframes fl3{to{transform:translate(-16vmax,-14vmax) scale(1.2)}}
+@keyframes grid{to{background-position:44px 44px,44px 44px}}
+body{background:var(--bg)}
+.panel,.dealcard{background:var(--glass);border-color:var(--glass-line);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);transition:box-shadow .25s ease,border-color .25s ease}
+.panel:hover,.dealcard:hover{box-shadow:var(--sh-md);border-color:var(--blue-border)}
+.ph,.tot{background:var(--glass-2)}
+.form{background:transparent}
+.logo i{animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 22px rgba(96,165,250,.7)}}
+.top{background:linear-gradient(90deg,var(--bar),rgba(30,41,90,0.9))}
+.panel,.dealcard{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+main>.panel:nth-child(2),.sticky-col{animation:rise .6s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bg i,.bg::after,.logo i,.panel,.dealcard,.sticky-col{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <div class="logo"><i>ИС</i>Индустриальные системы</div>
   <div class="seg" id="scn" role="tablist" aria-label="Сценарий"></div>
